@@ -1,7 +1,7 @@
 import java.util.*;
 
 public class QuantityMeasurmentApp {
-    public static class Feet {
+    static class Feet {
 
         final double value;
         public Feet(double value) {
@@ -11,24 +11,39 @@ public class QuantityMeasurmentApp {
         public double getValue() {
             return value;
         }
+        @Override
+        public boolean equals(Object obj) {
 
-        public boolean IsEquals(Feet obj1, Feet obj2) {
-            if (obj1 == obj2) {
+            if (this == obj)
                 return true;
-            }
-            if (obj1 == null || obj2 == null) {
+
+            if (obj == null || getClass() != obj.getClass())
                 return false;
-            }
-            return Double.compare(obj1.value, obj2.value) > 0;
+
+            Feet other = (Feet) obj;
+
+            return Double.compare(this.value, other.value) == 0;
 
         }
     }
 
     public static void main(String[] args) {
 
-        Feet f1 = new Feet(6);
-        Feet f2 = new Feet(6);
-        System.out.println(f1.equals(f2));
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter first value in feet:");
+        double n1 = sc.nextDouble();
+
+        System.out.println("Enter second value in feet:");
+        double n2 = sc.nextDouble();
+
+        Feet f1 = new Feet(n1);
+        Feet f2 = new Feet(n2);
+
+        boolean result = f1.equals(f2);
+
+        System.out.println("Are both values equal? " + result);
+
 
        /* Scanner sc = new Scanner(System.in);
         System.out.print("Enter numner1 : ");
